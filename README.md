@@ -1,4 +1,8 @@
-# job-feed-starter (practice repo for a hiring task)
+# pytest cache directory #
 
-A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
-Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `ISSUE.md`.
+This directory contains data from the pytest's cache plugin,
+which provides the `--lf` and `--ff` options, as well as the `cache` fixture.
+
+**Do not** commit this to version control.
+
+See [the docs](https://docs.pytest.org/en/stable/how-to/cache.html) for more information.
