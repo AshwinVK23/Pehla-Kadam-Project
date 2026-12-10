@@ -1,0 +1,5 @@
+- **What broke:** `min_years` took `nums[-1]` (max years instead of min), `normalize_city` looked up `CITY_ALIASES` before lowercasing, and `dedupe` compared raw case-sensitive strings.
+- **What changed:** Restored `jobfeed/`, `data/`, and `tests/` layout with `pytest.ini`; fixed `min_years`, `normalize_city` (including `blr`), `load`, and `dedupe` in `jobfeed/feed.py`; added `search()` and `jobfeed/api.py` (`GET /jobs`); built `index.html`; added `tests/test_search_and_api.py`; updated `README.md`.
+- **How bugs were fixed:** Used `min(int(n) for n in nums)` in `min_years`, lowercased/whitespace-normalized keys in `normalize_city` and `dedupe`, and added `None`/type guards.
+- **Implementation decisions:** Used Python's built-in `http.server` for zero-dependency API and a single-file vanilla HTML/CSS/JS frontend reading `data/jobs.json` directly.
+- **Discarded/avoided:** Avoided external web frameworks (Flask/FastAPI) and frontend build tools to keep the repo lightweight and dependency-free.
